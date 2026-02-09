@@ -1,0 +1,258 @@
+{
+  "project_key": "ECOM",
+  "total_issues": 41,
+  "issue_breakdown": {
+    "Feature": 1,
+    "Epic": 3,
+    "Story": 10,
+    "Sub-task": 27
+  },
+  "created_issues": [
+    {
+      "key": "ECOM-1",
+      "type": "Feature",
+      "summary": "Smart Loyalty Point Redemption - E-Commerce Checkout Enhancements",
+      "parent": null
+    },
+    {
+      "key": "ECOM-2",
+      "type": "Epic",
+      "summary": "Loyalty Points Eligibility and Validation",
+      "parent": "ECOM-1"
+    },
+    {
+      "key": "ECOM-3",
+      "type": "Story",
+      "summary": "Display Redeem Points Option for Eligible Users",
+      "parent": "ECOM-2"
+    },
+    {
+      "key": "ECOM-4",
+      "type": "Sub-task",
+      "summary": "Create API endpoint to fetch user loyalty point balance",
+      "parent": "ECOM-3"
+    },
+    {
+      "key": "ECOM-5",
+      "type": "Sub-task",
+      "summary": "Implement frontend eligibility check logic",
+      "parent": "ECOM-3"
+    },
+    {
+      "key": "ECOM-6",
+      "type": "Sub-task",
+      "summary": "Write unit tests for eligibility logic",
+      "parent": "ECOM-3"
+    },
+    {
+      "key": "ECOM-7",
+      "type": "Story",
+      "summary": "Validate Point Balance Before Redemption",
+      "parent": "ECOM-2"
+    },
+    {
+      "key": "ECOM-8",
+      "type": "Sub-task",
+      "summary": "Add server-side balance validation",
+      "parent": "ECOM-7"
+    },
+    {
+      "key": "ECOM-9",
+      "type": "Sub-task",
+      "summary": "Create error handling for insufficient balance",
+      "parent": "ECOM-7"
+    },
+    {
+      "key": "ECOM-10",
+      "type": "Story",
+      "summary": "Enforce Cart Minimum for Point Redemption",
+      "parent": "ECOM-2"
+    },
+    {
+      "key": "ECOM-11",
+      "type": "Sub-task",
+      "summary": "Implement cart subtotal validation logic",
+      "parent": "ECOM-10"
+    },
+    {
+      "key": "ECOM-12",
+      "type": "Sub-task",
+      "summary": "Update UI to show minimum cart requirement",
+      "parent": "ECOM-10"
+    },
+    {
+      "key": "ECOM-13",
+      "type": "Epic",
+      "summary": "Point Conversion and Redemption Processing",
+      "parent": "ECOM-1"
+    },
+    {
+      "key": "ECOM-14",
+      "type": "Story",
+      "summary": "Apply Point-to-Dollar Conversion Rate",
+      "parent": "ECOM-13"
+    },
+    {
+      "key": "ECOM-15",
+      "type": "Sub-task",
+      "summary": "Create conversion calculation service",
+      "parent": "ECOM-14"
+    },
+    {
+      "key": "ECOM-16",
+      "type": "Sub-task",
+      "summary": "Display conversion preview in UI",
+      "parent": "ECOM-14"
+    },
+    {
+      "key": "ECOM-17",
+      "type": "Sub-task",
+      "summary": "Write unit tests for conversion logic",
+      "parent": "ECOM-14"
+    },
+    {
+      "key": "ECOM-18",
+      "type": "Story",
+      "summary": "Enforce Maximum Redemption Limit",
+      "parent": "ECOM-13"
+    },
+    {
+      "key": "ECOM-19",
+      "type": "Sub-task",
+      "summary": "Add maximum redemption validation",
+      "parent": "ECOM-18"
+    },
+    {
+      "key": "ECOM-20",
+      "type": "Sub-task",
+      "summary": "Update UI with maximum limit indicator",
+      "parent": "ECOM-18"
+    },
+    {
+      "key": "ECOM-21",
+      "type": "Story",
+      "summary": "Handle Partial Payment with Secondary Method",
+      "parent": "ECOM-13"
+    },
+    {
+      "key": "ECOM-22",
+      "type": "Sub-task",
+      "summary": "Calculate remaining balance after point application",
+      "parent": "ECOM-21"
+    },
+    {
+      "key": "ECOM-23",
+      "type": "Sub-task",
+      "summary": "Integrate secondary payment method selection",
+      "parent": "ECOM-21"
+    },
+    {
+      "key": "ECOM-24",
+      "type": "Sub-task",
+      "summary": "Implement dual payment processing",
+      "parent": "ECOM-21"
+    },
+    {
+      "key": "ECOM-25",
+      "type": "Sub-task",
+      "summary": "Add rollback logic for failed partial payments",
+      "parent": "ECOM-21"
+    },
+    {
+      "key": "ECOM-26",
+      "type": "Epic",
+      "summary": "Business Rules and Constraints Implementation",
+      "parent": "ECOM-1"
+    },
+    {
+      "key": "ECOM-27",
+      "type": "Story",
+      "summary": "Restrict Point Usage for Shipping and Taxes",
+      "parent": "ECOM-26"
+    },
+    {
+      "key": "ECOM-28",
+      "type": "Sub-task",
+      "summary": "Update discount calculation to exclude shipping and taxes",
+      "parent": "ECOM-27"
+    },
+    {
+      "key": "ECOM-29",
+      "type": "Sub-task",
+      "summary": "Update order summary display",
+      "parent": "ECOM-27"
+    },
+    {
+      "key": "ECOM-30",
+      "type": "Story",
+      "summary": "Implement Point Refund for Canceled Orders",
+      "parent": "ECOM-26"
+    },
+    {
+      "key": "ECOM-31",
+      "type": "Sub-task",
+      "summary": "Create point refund service",
+      "parent": "ECOM-30"
+    },
+    {
+      "key": "ECOM-32",
+      "type": "Sub-task",
+      "summary": "Implement refund notification system",
+      "parent": "ECOM-30"
+    },
+    {
+      "key": "ECOM-33",
+      "type": "Sub-task",
+      "summary": "Add point transaction audit logging",
+      "parent": "ECOM-30"
+    },
+    {
+      "key": "ECOM-34",
+      "type": "Story",
+      "summary": "Implement Point Expiration Logic",
+      "parent": "ECOM-26"
+    },
+    {
+      "key": "ECOM-35",
+      "type": "Sub-task",
+      "summary": "Add expiration date tracking to point records",
+      "parent": "ECOM-34"
+    },
+    {
+      "key": "ECOM-36",
+      "type": "Sub-task",
+      "summary": "Create scheduled job for point expiration",
+      "parent": "ECOM-34"
+    },
+    {
+      "key": "ECOM-37",
+      "type": "Sub-task",
+      "summary": "Implement FIFO redemption logic",
+      "parent": "ECOM-34"
+    },
+    {
+      "key": "ECOM-38",
+      "type": "Sub-task",
+      "summary": "Create expiration warning notification",
+      "parent": "ECOM-34"
+    },
+    {
+      "key": "ECOM-39",
+      "type": "Story",
+      "summary": "Prevent Earning Points on Point-Redeemed Transactions",
+      "parent": "ECOM-26"
+    },
+    {
+      "key": "ECOM-40",
+      "type": "Sub-task",
+      "summary": "Update point earning logic to check for redemption",
+      "parent": "ECOM-39"
+    },
+    {
+      "key": "ECOM-41",
+      "type": "Sub-task",
+      "summary": "Add UI disclaimer about point earning restriction",
+      "parent": "ECOM-39"
+    }
+  ]
+}

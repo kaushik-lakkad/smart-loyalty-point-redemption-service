@@ -1,0 +1,340 @@
+{
+  "project_key": "ECOM",
+  "feature": {
+    "issue_type": "Feature",
+    "summary": "Smart Loyalty Point Redemption - E-Commerce Checkout Enhancements",
+    "description": "Allow registered users to apply accumulated loyalty points toward their purchase during the checkout process to receive a discount. Feature ID: REQ-LR-2026",
+    "priority": "High",
+    "epics": [
+      {
+        "issue_type": "Epic",
+        "summary": "Loyalty Points Eligibility and Validation",
+        "description": "Implement the core eligibility checks and validation logic for loyalty points redemption during checkout.",
+        "priority": "High",
+        "stories": [
+          {
+            "issue_type": "Story",
+            "summary": "Display Redeem Points Option for Eligible Users",
+            "description": "As a logged-in user with at least 500 loyalty points, I want to see the 'Redeem Points' option during checkout, so that I can apply my points toward my purchase.",
+            "acceptance_criteria": [
+              "The 'Redeem Points' option is visible only to logged-in users",
+              "The option appears only when the user has a minimum balance of 500 points",
+              "The option is hidden for guest users or users with less than 500 points",
+              "The current point balance is displayed next to the redemption option"
+            ],
+            "priority": "High",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Create API endpoint to fetch user loyalty point balance",
+                "description": "Develop REST API endpoint that returns the current loyalty point balance for authenticated users.",
+                "priority": "High"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Implement frontend eligibility check logic",
+                "description": "Add JavaScript logic to show/hide the 'Redeem Points' UI element based on login status and point balance.",
+                "priority": "High"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Write unit tests for eligibility logic",
+                "description": "Create JUnit/Jest tests to verify eligibility conditions (logged in, >= 500 points).",
+                "priority": "Medium"
+              }
+            ]
+          },
+          {
+            "issue_type": "Story",
+            "summary": "Validate Point Balance Before Redemption",
+            "description": "As a system, I want to ensure users cannot redeem more points than they currently have, so that account balances remain accurate.",
+            "acceptance_criteria": [
+              "System validates available point balance before processing redemption",
+              "Error message is displayed if user attempts to redeem more points than available",
+              "Redemption request is rejected if balance is insufficient",
+              "User is shown their current balance and maximum redeemable amount"
+            ],
+            "priority": "High",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Add server-side balance validation",
+                "description": "Implement backend validation to check if redemption amount exceeds available balance.",
+                "priority": "High"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Create error handling for insufficient balance",
+                "description": "Design and implement user-friendly error messages for insufficient point balance scenarios.",
+                "priority": "Medium"
+              }
+            ]
+          },
+          {
+            "issue_type": "Story",
+            "summary": "Enforce Cart Minimum for Point Redemption",
+            "description": "As a business, I want to ensure points can only be applied when the cart subtotal is at least $20.00, so that we maintain minimum transaction thresholds.",
+            "acceptance_criteria": [
+              "Points redemption option is disabled if cart subtotal < $20.00",
+              "Clear message explains the $20 minimum requirement",
+              "Validation occurs before taxes and shipping are added",
+              "Real-time updates as cart contents change"
+            ],
+            "priority": "Medium",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Implement cart subtotal validation logic",
+                "description": "Add validation to check cart subtotal meets $20 minimum before allowing point redemption.",
+                "priority": "Medium"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Update UI to show minimum cart requirement",
+                "description": "Display informational message about $20 minimum when requirement is not met.",
+                "priority": "Low"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "issue_type": "Epic",
+        "summary": "Point Conversion and Redemption Processing",
+        "description": "Implement the conversion rate logic, maximum redemption limits, and payment processing for loyalty points.",
+        "priority": "High",
+        "stories": [
+          {
+            "issue_type": "Story",
+            "summary": "Apply Point-to-Dollar Conversion Rate",
+            "description": "As a user, I want my loyalty points converted at 100 points = $1.00 USD, so that I understand the value of my redemption.",
+            "acceptance_criteria": [
+              "Conversion rate of 100 points = $1.00 is applied consistently",
+              "UI displays both points being redeemed and dollar value",
+              "Conversion calculation is accurate to 2 decimal places",
+              "Discount amount is properly reflected in order total"
+            ],
+            "priority": "High",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Create conversion calculation service",
+                "description": "Develop service class/function to convert points to dollar amounts using 100:1 ratio.",
+                "priority": "High"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Display conversion preview in UI",
+                "description": "Show real-time conversion preview as user enters point amount to redeem.",
+                "priority": "Medium"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Write unit tests for conversion logic",
+                "description": "Create comprehensive tests for point-to-dollar conversion calculations.",
+                "priority": "Medium"
+              }
+            ]
+          },
+          {
+            "issue_type": "Story",
+            "summary": "Enforce Maximum Redemption Limit",
+            "description": "As a business, I want to limit point redemption to 5,000 points ($50.00) per transaction, so that we maintain profitability margins.",
+            "acceptance_criteria": [
+              "System prevents redemption of more than 5,000 points in a single transaction",
+              "Error message is shown if user attempts to exceed limit",
+              "UI input field has maximum value constraint",
+              "Maximum redemption amount is clearly communicated to users"
+            ],
+            "priority": "High",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Add maximum redemption validation",
+                "description": "Implement validation logic to enforce 5,000 point maximum per transaction.",
+                "priority": "High"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Update UI with maximum limit indicator",
+                "description": "Add UI elements to show maximum redemption limit and prevent over-entry.",
+                "priority": "Medium"
+              }
+            ]
+          },
+          {
+            "issue_type": "Story",
+            "summary": "Handle Partial Payment with Secondary Method",
+            "description": "As a user, I want to pay the remaining balance with a credit card or PayPal when my points don't cover the full amount, so that I can complete my purchase.",
+            "acceptance_criteria": [
+              "System calculates remaining balance after point redemption",
+              "UI prompts for secondary payment method when points are insufficient",
+              "Supports Credit Card and PayPal as secondary payment options",
+              "Order summary clearly shows point discount and remaining payment amount",
+              "Transaction processes both point redemption and secondary payment atomically"
+            ],
+            "priority": "High",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Calculate remaining balance after point application",
+                "description": "Implement logic to calculate and display remaining balance after points are applied.",
+                "priority": "High"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Integrate secondary payment method selection",
+                "description": "Add UI flow to collect Credit Card or PayPal payment for remaining balance.",
+                "priority": "High"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Implement dual payment processing",
+                "description": "Create transaction handler that processes both point deduction and secondary payment.",
+                "priority": "High"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Add rollback logic for failed partial payments",
+                "description": "Ensure points are not deducted if secondary payment fails.",
+                "priority": "High"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "issue_type": "Epic",
+        "summary": "Business Rules and Constraints Implementation",
+        "description": "Implement business rules for point usage restrictions, expiration, and refund policies.",
+        "priority": "Medium",
+        "stories": [
+          {
+            "issue_type": "Story",
+            "summary": "Restrict Point Usage for Shipping and Taxes",
+            "description": "As a business, I want to ensure points cannot be used to pay for shipping fees or taxes, so that we maintain compliance and revenue requirements.",
+            "acceptance_criteria": [
+              "Point redemption discount applies only to product subtotal",
+              "Shipping fees are calculated on full cart value",
+              "Taxes are calculated after point discount is applied to products only",
+              "Order breakdown clearly shows what points were applied to"
+            ],
+            "priority": "Medium",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Update discount calculation to exclude shipping and taxes",
+                "description": "Modify calculation logic to apply point discount only to product subtotal.",
+                "priority": "Medium"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Update order summary display",
+                "description": "Enhance order summary to clearly show point discount application scope.",
+                "priority": "Low"
+              }
+            ]
+          },
+          {
+            "issue_type": "Story",
+            "summary": "Implement Point Refund for Canceled Orders",
+            "description": "As a user, I want my redeemed points refunded within 24 hours if I cancel my order, so that I don't lose my loyalty rewards.",
+            "acceptance_criteria": [
+              "Points are automatically refunded when an order is canceled",
+              "Refund occurs within 24 hours of cancellation",
+              "User receives notification of point refund",
+              "Refunded points are immediately available for future use",
+              "Audit trail records point deduction and refund"
+            ],
+            "priority": "Medium",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Create point refund service",
+                "description": "Develop service to process point refunds when orders are canceled.",
+                "priority": "Medium"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Implement refund notification system",
+                "description": "Send email/SMS notification to users when points are refunded.",
+                "priority": "Low"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Add point transaction audit logging",
+                "description": "Create logging mechanism to track all point redemptions and refunds.",
+                "priority": "Medium"
+              }
+            ]
+          },
+          {
+            "issue_type": "Story",
+            "summary": "Implement Point Expiration Logic",
+            "description": "As a business, I want points to expire 12 months after they are earned, so that we manage liability and encourage active engagement.",
+            "acceptance_criteria": [
+              "Points expire exactly 12 months after earning date",
+              "Expired points are automatically removed from user balance",
+              "Users receive notification 30 days before points expire",
+              "Expiration date is visible in user account dashboard",
+              "Oldest points are redeemed first (FIFO)"
+            ],
+            "priority": "Medium",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Add expiration date tracking to point records",
+                "description": "Update database schema to track earning date and expiration date for each point batch.",
+                "priority": "Medium"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Create scheduled job for point expiration",
+                "description": "Implement daily batch job to expire points that are 12 months old.",
+                "priority": "Medium"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Implement FIFO redemption logic",
+                "description": "Ensure oldest points are redeemed first when user applies points.",
+                "priority": "Medium"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Create expiration warning notification",
+                "description": "Send notification to users 30 days before their points expire.",
+                "priority": "Low"
+              }
+            ]
+          },
+          {
+            "issue_type": "Story",
+            "summary": "Prevent Earning Points on Point-Redeemed Transactions",
+            "description": "As a business, I want to prevent users from earning new points on transactions where points were redeemed, so that we avoid double-dipping rewards.",
+            "acceptance_criteria": [
+              "No new points are awarded on orders where points were redeemed",
+              "System flags transactions that used point redemption",
+              "Point earning calculation excludes point-redeemed orders",
+              "User is informed they won't earn points when redeeming points"
+            ],
+            "priority": "Low",
+            "subtasks": [
+              {
+                "issue_type": "Sub-task",
+                "summary": "Update point earning logic to check for redemption",
+                "description": "Modify point accrual service to skip orders that used point redemption.",
+                "priority": "Low"
+              },
+              {
+                "issue_type": "Sub-task",
+                "summary": "Add UI disclaimer about point earning restriction",
+                "description": "Display message informing users they won't earn points on this transaction.",
+                "priority": "Low"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

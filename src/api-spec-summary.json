@@ -1,0 +1,366 @@
+{
+  "apiSpecification": {
+    "title": "Smart Loyalty Point Redemption API",
+    "version": "1.0.0",
+    "openapiVersion": "3.0.3",
+    "featureId": "REQ-LR-2026",
+    "project": "ECOM - E-Commerce Checkout Enhancements",
+    "generatedDate": "2025-01-15",
+    "status": "Ready for Implementation"
+  },
+  "endpoints": {
+    "total": 7,
+    "breakdown": [
+      {
+        "path": "/users/{userId}/loyalty-points/balance",
+        "method": "GET",
+        "operationId": "getLoyaltyPointBalance",
+        "summary": "Get user loyalty point balance",
+        "tag": "Loyalty Points",
+        "jiraReferences": ["ECOM-3", "ECOM-4"],
+        "authentication": "Bearer Token",
+        "statusCodes": [200, 401, 404, 500]
+      },
+      {
+        "path": "/users/{userId}/loyalty-points/eligibility",
+        "method": "GET",
+        "operationId": "checkRedemptionEligibility",
+        "summary": "Check point redemption eligibility",
+        "tag": "Loyalty Points",
+        "jiraReferences": ["ECOM-3", "ECOM-7", "ECOM-10"],
+        "authentication": "Bearer Token",
+        "statusCodes": [200, 400, 401, 404, 500]
+      },
+      {
+        "path": "/users/{userId}/loyalty-points/conversion",
+        "method": "POST",
+        "operationId": "calculatePointConversion",
+        "summary": "Calculate point-to-dollar conversion",
+        "tag": "Point Redemption",
+        "jiraReferences": ["ECOM-14", "ECOM-18"],
+        "authentication": "Bearer Token",
+        "statusCodes": [200, 400, 401, 500]
+      },
+      {
+        "path": "/orders/{orderId}/redeem-points",
+        "method": "POST",
+        "operationId": "redeemLoyaltyPoints",
+        "summary": "Redeem loyalty points for an order",
+        "tag": "Point Redemption",
+        "jiraReferences": ["ECOM-7", "ECOM-14", "ECOM-18", "ECOM-21", "ECOM-27"],
+        "authentication": "Bearer Token",
+        "statusCodes": [200, 400, 401, 404, 500]
+      },
+      {
+        "path": "/users/{userId}/loyalty-points/transactions",
+        "method": "GET",
+        "operationId": "getPointTransactionHistory",
+        "summary": "Get loyalty point transaction history",
+        "tag": "Point Transactions",
+        "jiraReferences": ["ECOM-33"],
+        "authentication": "Bearer Token",
+        "statusCodes": [200, 401, 404, 500]
+      },
+      {
+        "path": "/orders/{orderId}/refund-points",
+        "method": "POST",
+        "operationId": "refundLoyaltyPoints",
+        "summary": "Refund loyalty points for canceled order",
+        "tag": "Point Refunds",
+        "jiraReferences": ["ECOM-30", "ECOM-31", "ECOM-33"],
+        "authentication": "Bearer Token",
+        "statusCodes": [200, 400, 401, 404, 500]
+      },
+      {
+        "path": "/loyalty-points/expiration-notifications",
+        "method": "POST",
+        "operationId": "sendExpirationNotifications",
+        "summary": "Send point expiration notifications",
+        "tag": "Loyalty Points",
+        "jiraReferences": ["ECOM-37"],
+        "authentication": "Bearer Token",
+        "statusCodes": [200, 401, 500]
+      }
+    ]
+  },
+  "schemas": {
+    "total": 15,
+    "breakdown": [
+      "LoyaltyPointBalance",
+      "RedemptionEligibility",
+      "ConversionRequest",
+      "ConversionResponse",
+      "PointRedemptionRequest",
+      "PointRedemptionResponse",
+      "PointTransactionHistory",
+      "PointTransaction",
+      "PointRefundRequest",
+      "PointRefundResponse",
+      "ExpirationNotificationRequest",
+      "ExpirationNotificationResponse",
+      "ErrorResponse"
+    ]
+  },
+  "businessRules": {
+    "total": 7,
+    "mappings": [
+      {
+        "requirementId": "F-01",
+        "description": "Minimum 500 points to redeem",
+        "endpoint": "/users/{userId}/loyalty-points/eligibility",
+        "jiraStory": "ECOM-3",
+        "implementation": "isEligibleForRedemption flag in response"
+      },
+      {
+        "requirementId": "F-02",
+        "description": "100 points = $1.00 USD conversion rate",
+        "endpoint": "/users/{userId}/loyalty-points/conversion",
+        "jiraStory": "ECOM-14",
+        "implementation": "conversionRate: 100 in schema"
+      },
+      {
+        "requirementId": "F-03",
+        "description": "Maximum 5,000 points per transaction",
+        "endpoint": "/orders/{orderId}/redeem-points",
+        "jiraStory": "ECOM-18",
+        "implementation": "EXCEEDS_MAX_REDEMPTION error code"
+      },
+      {
+        "requirementId": "F-04",
+        "description": "Cannot redeem more than available balance",
+        "endpoint": "/orders/{orderId}/redeem-points",
+        "jiraStory": "ECOM-7",
+        "implementation": "INSUFFICIENT_POINT_BALANCE error code"
+      },
+      {
+        "requirementId": "F-05",
+        "description": "Cart minimum $20.00",
+        "endpoint": "/users/{userId}/loyalty-points/eligibility",
+        "jiraStory": "ECOM-10",
+        "implementation": "meetsCartMinimum check in eligibility"
+      },
+      {
+        "requirementId": "F-06",
+        "description": "Support partial payment with Credit Card/PayPal",
+        "endpoint": "/orders/{orderId}/redeem-points",
+        "jiraStory": "ECOM-21",
+        "implementation": "secondaryPaymentMethod in request schema"
+      },
+      {
+        "requirementId": "F-07",
+        "description": "Refund points within 24 hours on cancellation",
+        "endpoint": "/orders/{orderId}/refund-points",
+        "jiraStory": "ECOM-30",
+        "implementation": "estimatedAvailability in response"
+      }
+    ]
+  },
+  "errorHandling": {
+    "standardCodes": [
+      {
+        "httpStatus": 200,
+        "description": "Successful operation"
+      },
+      {
+        "httpStatus": 400,
+        "description": "Bad Request - Invalid input or business rule violation",
+        "errorCodes": [
+          "INSUFFICIENT_POINT_BALANCE",
+          "CART_MINIMUM_NOT_MET",
+          "EXCEEDS_MAX_REDEMPTION",
+          "ALREADY_REFUNDED",
+          "INVALID_REQUEST"
+        ]
+      },
+      {
+        "httpStatus": 401,
+        "description": "Unauthorized - Missing or invalid authentication",
+        "errorCodes": ["UNAUTHORIZED"]
+      },
+      {
+        "httpStatus": 404,
+        "description": "Not Found - Resource does not exist",
+        "errorCodes": [
+          "USER_NOT_FOUND",
+          "ORDER_NOT_FOUND",
+          "REDEMPTION_NOT_FOUND"
+        ]
+      },
+      {
+        "httpStatus": 500,
+        "description": "Internal Server Error",
+        "errorCodes": ["INTERNAL_SERVER_ERROR"]
+      }
+    ],
+    "errorResponseStructure": {
+      "fields": [
+        "error.code (string)",
+        "error.message (string)",
+        "error.details (object, optional)",
+        "timestamp (ISO 8601)",
+        "path (string)"
+      ]
+    }
+  },
+  "security": {
+    "authenticationScheme": "Bearer Token (JWT)",
+    "securityScheme": "BearerAuth",
+    "appliedTo": "All endpoints",
+    "tokenFormat": "JWT"
+  },
+  "servers": [
+    {
+      "url": "https://api.ecommerce.example.com/v1",
+      "description": "Production server"
+    },
+    {
+      "url": "https://api-staging.ecommerce.example.com/v1",
+      "description": "Staging server"
+    },
+    {
+      "url": "https://api-dev.ecommerce.example.com/v1",
+      "description": "Development server"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Loyalty Points",
+      "description": "Operations related to loyalty point balance and eligibility",
+      "endpointCount": 2
+    },
+    {
+      "name": "Point Redemption",
+      "description": "Operations for redeeming points during checkout",
+      "endpointCount": 2
+    },
+    {
+      "name": "Point Transactions",
+      "description": "Point transaction history and audit operations",
+      "endpointCount": 1
+    },
+    {
+      "name": "Point Refunds",
+      "description": "Operations for refunding points on order cancellations",
+      "endpointCount": 1
+    }
+  ],
+  "designPrinciples": {
+    "restfulNaming": {
+      "pluralNouns": true,
+      "kebabCase": true,
+      "resourceOriented": true
+    },
+    "httpMethods": {
+      "GET": "Retrieve data (balance, eligibility, history)",
+      "POST": "Create/trigger actions (redeem, refund, notify)"
+    },
+    "versioning": {
+      "strategy": "URL path versioning",
+      "currentVersion": "v1"
+    },
+    "pagination": {
+      "supported": true,
+      "endpoints": ["/users/{userId}/loyalty-points/transactions"],
+      "parameters": ["page", "pageSize"]
+    }
+  },
+  "jiraTraceability": {
+    "totalStoriesMapped": 10,
+    "stories": [
+      "ECOM-3: Display Redeem Points Option for Eligible Users",
+      "ECOM-4: Create API endpoint to fetch user loyalty point balance",
+      "ECOM-7: Validate Point Balance Before Redemption",
+      "ECOM-10: Enforce Cart Minimum for Point Redemption",
+      "ECOM-14: Apply Point-to-Dollar Conversion Rate",
+      "ECOM-18: Enforce Maximum Redemption Limit",
+      "ECOM-21: Handle Partial Payment with Secondary Method",
+      "ECOM-27: Restrict Point Usage for Shipping and Taxes",
+      "ECOM-30: Implement Point Refund for Canceled Orders",
+      "ECOM-31: Create point refund service",
+      "ECOM-33: Add point transaction audit logging",
+      "ECOM-37: Create expiration warning notification"
+    ]
+  },
+  "files": {
+    "specification": {
+      "filename": "loyalty-points-api-spec.yaml",
+      "format": "YAML",
+      "size": "~45KB",
+      "location": "/src/loyalty-points-api-spec.yaml"
+    },
+    "documentation": {
+      "filename": "API_SPEC_README.md",
+      "format": "Markdown",
+      "size": "~15KB",
+      "location": "/src/API_SPEC_README.md"
+    },
+    "summary": {
+      "filename": "api-spec-summary.json",
+      "format": "JSON",
+      "location": "/src/api-spec-summary.json"
+    }
+  },
+  "validationStatus": {
+    "openapiCompliance": true,
+    "restfulDesign": true,
+    "securityImplemented": true,
+    "errorHandlingComplete": true,
+    "schemasComplete": true,
+    "examplesProvided": true,
+    "documentationComplete": true,
+    "jiraMappingComplete": true,
+    "businessRulesImplemented": true,
+    "versioningImplemented": true
+  },
+  "nextSteps": {
+    "backendDevelopers": [
+      "Generate server stubs using OpenAPI Generator",
+      "Implement business logic for each endpoint",
+      "Add database models for point transactions",
+      "Implement FIFO point redemption logic",
+      "Create scheduled jobs for point expiration"
+    ],
+    "frontendDevelopers": [
+      "Generate client SDK from specification",
+      "Integrate eligibility checks in checkout UI",
+      "Implement point redemption flow",
+      "Display point balance and expiration warnings",
+      "Handle all error scenarios gracefully"
+    ],
+    "qaTeams": [
+      "Import specification into Postman",
+      "Create automated API tests",
+      "Validate all error scenarios",
+      "Test edge cases (max limits, minimum thresholds)",
+      "Verify JIRA acceptance criteria coverage"
+    ],
+    "devOps": [
+      "Set up API gateway with JWT validation",
+      "Configure rate limiting for endpoints",
+      "Set up monitoring for API metrics",
+      "Deploy Swagger UI for API documentation",
+      "Configure environment-specific base URLs"
+    ]
+  },
+  "tools": {
+    "visualization": [
+      "Swagger UI",
+      "Redoc",
+      "Stoplight"
+    ],
+    "testing": [
+      "Postman",
+      "Insomnia",
+      "REST Client (VS Code)"
+    ],
+    "codeGeneration": [
+      "OpenAPI Generator",
+      "Swagger Codegen"
+    ],
+    "validation": [
+      "Swagger CLI",
+      "Redocly CLI",
+      "Spectral"
+    ]
+  }
+}
